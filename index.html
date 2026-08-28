@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aarzoo · 12th CBSE Name Correction Tracker</title>
+<style>
+  :root{
+    --bg:#f7f8fa;
+    --card:#ffffff;
+    --ink:#1a1d24;
+    --muted:#6b7280;
+    --line:#e6e8ec;
+    --accent:#4f46e5;
+    --accent-soft:#eef0ff;
+    --ok:#16a34a;
+    --radius:14px;
+    --shadow:0 1px 3px rgba(16,24,40,.06),0 1px 2px rgba(16,24,40,.04);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;
+    line-height:1.55;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+  header.top{margin-bottom:24px}
+  .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  h1{font-size:24px;margin:6px 0 4px;font-weight:700;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:14px;margin:0}
+  .progress{margin-top:18px}
+  .bar{height:8px;background:var(--line);border-radius:999px;overflow:hidden}
+  .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#7c75f0);border-radius:999px;transition:width .35s ease}
+  .barlabel{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:8px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 20px;margin-bottom:18px}
+  .card h2{font-size:15px;margin:0 0 14px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .card h2 .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  .note{font-size:13px;color:var(--muted);background:var(--accent-soft);border:1px solid #dfe1ff;border-radius:10px;padding:10px 12px;margin-bottom:14px}
+  ul.list{list-style:none;margin:0;padding:0}
+  li.item{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+  li.item:last-child{border-bottom:0}
+  .box{appearance:none;-webkit-appearance:none;width:20px;height:20px;min-width:20px;border:2px solid #c7cbd4;border-radius:6px;cursor:pointer;margin-top:1px;position:relative;transition:all .15s}
+  .box:checked{background:var(--ok);border-color:var(--ok)}
+  .box:checked::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .item .body{flex:1}
+  .item .t{font-weight:600;font-size:14px}
+  .item .d{font-size:13px;color:var(--muted);margin-top:2px}
+  a{color:var(--accent);text-decoration:none;font-weight:500}
+  a:hover{text-decoration:underline}
+  .links{display:grid;grid-template-columns:1fr;gap:8px}
+  .links a{display:block;font-size:13.5px;padding:9px 12px;background:#fbfbfd;border:1px solid var(--line);border-radius:10px}
+  .links a:hover{background:var(--accent-soft);text-decoration:none}
+  .meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+  .chip{background:#fbfbfd;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px}
+  .chip b{display:block;color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+  .contact{font-size:13.5px;line-height:1.7}
+  .reset{margin-top:10px;font-size:12px;color:var(--muted);cursor:pointer;background:none;border:none;padding:0;text-decoration:underline}
+  footer{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
+  @media(max-width:520px){.meta{grid-template-columns:1fr}.wrap{padding:22px 14px 48px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">CBSE · Class XII · Haryana 2019-20</div>
+    <h1>Aarzoo 12th Name &amp; Father-Name Correction</h1>
+    <p class="sub">Candidate: Aarzoo → <b>Aarzoo Panwar</b> · Father: Rajeev Kumar → <b>Rajiv Panwar</b></p>
+    <div class="progress">
+      <div class="bar"><i id="barfill"></i></div>
+      <div class="barlabel"><span id="countlabel">0 / 0 done</span><span id="pctlabel">0%</span></div>
+    </div>
+  </header>
+
+  <div class="card">
+    <h2><span class="dot"></span>Why Gazette first?</h2>
+    <div class="note">
+      Chandan Bal Vikas School record shows the <b>old name</b>, so CBSE treats adding "Panwar" as a
+      <b>name change</b> (Bye-Law 69.1), not a spelling fix. CBSE requires a <b>Government Gazette</b> notification.
+      Doing the Gazette now makes the 12th correction bulletproof — and it's needed for Aarzoo's abroad (Türkiye) docs too.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="dot"></span>Process — step by step</h2>
+    <ul class="list" id="steps">
+      <li class="item"><input type="checkbox" class="box" data-k="s1"><div class="body"><div class="t">1 · Make notarised affidavit</div><div class="d">Draft + e-stamp online, then local notary sign (Panipat/Samalkha). ~1–2 days.</div></div></li>
+      <li class="item"><input type="checkbox" class="box" data-k="s2"><div class="body"><div class="t">2 · Publish newspaper ad</div><div class="d">1 English + 1 Hindi daily. Book online. Keep original clippings.</div></div></li>
+      <li class="item"><input type="checkbox" class="box" data-k="s3"><div class="body"><div class="t">3 · Apply Haryana Gazette (Saral Haryana)</div><div class="d">Online application → approval → courier hard copy to Panchkula → publish in ~15 days.</div></div></li>
+      <li class="item"><input type="checkbox" class="box" data-k="s4"><div class="body"><div class="t">4 · Visit school (Chandan Bal Vikas)</div><div class="d">Submit affidavit + Gazette + corrected Aadhaar/PAN/Birth/10th. School attests 3 records &amp; forwards to RO Panchkula.</div></div></li>
+      <li class="item"><input type="checkbox" class="box" data-k="s5"><div class="body"><div class="t">5 · Pay CBSE correction fee ₹1,000</div><div class="d">Paid with the school-forwarded application.</div></div></li>
+      <li class="item"><input type="checkbox" class="box" data-k="s6"><div class="body"><div class="t">6 · Receive corrected 12th marksheet</div><div class="d">RO Panchkula verifies &amp; issues corrected certificate (~2 months). Old one cancelled.</div></div></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2><span class="dot"></span>Required documents — tick as you collect</h2>
+    <ul class="list" id="docs">
+      <li class="item"><input type="checkbox" class="box" data-k="d1"><div class="body"><div class="t">Original 12th CBSE marksheet / certificate</div><div class="d">The document to be corrected.</div></div></li>
+      <li class="item"><input type="checkbox" class="box" data-k="d2"><div class="body"><div class="t">Notarised affidavit (name change)</div><div class="d">"Aarzoo → Aarzoo Panwar", "Rajeev Kumar → Rajiv Panwar".</div></div></li>
+      <li class="item"><input type="checkbox" class="box" data-k="d3"><div class="body"><div class="t">Haryana Gazette notification</div><div class="d">Download from egazetteharyana.gov.in after publish.</div></div></li>
+      <li class="item"><input type="checkbox" class="box" data-k="d4"><div class="body"><div class="t">Corrected Aadhaar</div><div class="d">Already updated — attach copy.</div></div></li>
+      <li class="item"><input type="checkbox" class="box" data-k="d5"><div class="body"><div class="t">Corrected PAN card</div><div class="d">Already updated — attach copy.</div></div></li>
+      <li class="item"><input type="checkbox" class="box" data-k="d6"><div class="body"><div class="t">Corrected Birth Certificate</div><div class="d">Already updated — attach copy.</div></div></li>
+      <li class="item"><input type="checkbox" class="box" data-k="d7"><div class="body"><div class="t">Corrected 10th HBSE marksheet</div><div class="d">Proof of consistency across boards.</div></div></li>
+      <li class="item"><input type="checkbox" class="box" data-k="d8"><div class="body"><div class="t">School-attested: Admission form</div><div class="d">Attested by Principal, Chandan Bal Vikas.</div></div></li>
+      <li class="item"><input type="checkbox" class="box" data-k="d9"><div class="body"><div class="t">School-attested: School Leaving Certificate</div><div class="d">Previous school SLC, attested.</div></div></li>
+      <li class="item"><input type="checkbox" class="box" data-k="d10"><div class="body"><div class="t">School-attested: Admission &amp; Withdrawal Register page</div><div class="d">Your entry page, attested.</div></div></li>
+      <li class="item"><input type="checkbox" class="box" data-k="d11"><div class="body"><div class="t">Application + ₹1,000 fee receipt</div><div class="d">CBSE correction fee paid.</div></div></li>
+    </ul>
+    <button class="reset" id="resetBtn">Reset all checkboxes</button>
+  </div>
+
+  <div class="card">
+    <h2><span class="dot"></span>Official links</h2>
+    <div class="links">
+      <a href="https://www.cbse.gov.in/Byelawsenglish.pdf" target="_blank" rel="noopener">CBSE Bye-Law 69.1 (name change rule) ↗</a>
+      <a href="https://www.cbse.gov.in/cbsenew/correction//notice%20of%20fee%20revision_2016.pdf" target="_blank" rel="noopener">CBSE Fee Revision 2016 (₹1,000 correction) ↗</a>
+      <a href="https://www.cbse.gov.in/cbsenew/correction//jurisdiction%20of%20ROs%202017.pdf" target="_blank" rel="noopener">CBSE RO Jurisdiction (Panchkula address) ↗</a>
+      <a href="https://saralharyana.gov.in/" target="_blank" rel="noopener">Saral Haryana — Gazette application ↗</a>
+      <a href="https://www.egazetteharyana.gov.in/" target="_blank" rel="noopener">eGazette Haryana — download notification ↗</a>
+      <a href="https://www.shcilestamp.com/" target="_blank" rel="noopener">SHCIL — buy e-stamp paper online ↗</a>
+      <a href="https://dads.cbseit.in/Home.aspx" target="_blank" rel="noopener">CBSE DADS — document/correction portal ↗</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="dot"></span>Cost &amp; time</h2>
+    <div class="meta">
+      <div class="chip"><b>Est. cost</b>₹2,700 – ₹3,700 total</div>
+      <div class="chip"><b>Est. time</b>~2–3 months</div>
+      <div class="chip"><b>CBSE fee</b>₹1,000 (correction)</div>
+      <div class="chip"><b>Haryana Gazette</b>₹1,100 (adult)</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="dot"></span>CBSE Regional Office — Panchkula</h2>
+    <div class="contact">
+      Central Board of Secondary Education<br>
+      Regional Office, Sector-5, Panchkula-134109 (Haryana)<br>
+      ☎ 0172-2585193 · 0172-2583547 · 0172-2585577<br>
+      ✉ ropanchkula@cbse.gov.in
+    </div>
+  </div>
+
+  <footer>Progress is saved in this browser only. Sources: cbse.gov.in · saralharyana.gov.in · egazetteharyana.gov.in</footer>
+</div>
+
+<script>
+  const KEY="aarzoo_cbse_v1";
+  const boxes=[...document.querySelectorAll('.box')];
+  function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||"{}");boxes.forEach(b=>{if(s[b.dataset.k])b.checked=true;});}catch(e){}}
+  function save(){const s={};boxes.forEach(b=>{s[b.dataset.k]=b.checked;});localStorage.setItem(KEY,JSON.stringify(s));update();}
+  function update(){
+    const total=boxes.length, done=boxes.filter(b=>b.checked).length;
+    const pct=Math.round(done/total*100);
+    document.getElementById('barfill').style.width=pct+'%';
+    document.getElementById('countlabel').textContent=done+' / '+total+' done';
+    document.getElementById('pctlabel').textContent=pct+'%';
+  }
+  boxes.forEach(b=>b.addEventListener('change',save));
+  document.getElementById('resetBtn').addEventListener('click',()=>{
+    boxes.forEach(b=>b.checked=false);save();
+  });
+  load();update();
+</script>
+</body>
+</html>
